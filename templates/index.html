@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">R</div>
+
+            <div>
+                <h2>ResumeAI</h2>
+                <span>Analyzer</span>
+            </div>
+        </div>
+
+        <nav>
+
+            <button class="nav-item active">
+                <span>▣</span>
+                Resume Analysis
+            </button>
+
+            <button class="nav-item">
+                <span>◇</span>
+                Skills
+            </button>
+
+            <button class="nav-item">
+                <span>◉</span>
+                Experience
+            </button>
+
+            <button class="nav-item">
+                <span>✦</span>
+                Recommendations
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="ai-status">
+
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>AI Engine</strong>
+                    <small>Ready to analyze</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h1>Resume Analyzer</h1>
+
+                <p>
+                    Analyze your resume and discover areas for improvement.
+                </p>
+            </div>
+
+            <div class="top-badge">
+                ✦ AI Powered
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+
+        <section class="content">
+
+            <!-- UPLOAD CARD -->
+
+            <div class="upload-card">
+
+                <div class="upload-header">
+
+                    <div>
+
+                        <h2>Upload your resume</h2>
+
+                        <p>
+                            Upload your PDF resume to begin the analysis.
+                        </p>
+
+                    </div>
+
+                    <div class="pdf-icon">
+                        PDF
+                    </div>
+
+                </div>
+
+
+                <!-- DROP ZONE -->
+
+                <div
+                    class="drop-zone"
+                    id="dropZone"
+                >
+
+                    <div class="upload-icon">
+                        ↑
+                    </div>
+
+                    <h3>
+                        Drop your resume here
+                    </h3>
+
+                    <p>
+                        or choose a PDF file from your computer
+                    </p>
+
+                    <label
+                        for="resumeInput"
+                        class="browse-button"
+                    >
+                        Browse Resume
+                    </label>
+
+                    <input
+                        type="file"
+                        id="resumeInput"
+                        accept=".pdf"
+                        hidden
+                    >
+
+                    <div
+                        class="selected-file"
+                        id="selectedFile"
+                    ></div>
+
+                </div>
+
+
+                <button
+                    class="analyze-button"
+                    id="analyzeButton"
+                    disabled
+                >
+                    Analyze Resume
+                    <span>→</span>
+                </button>
+
+            </div>
+
+
+            <!-- FEATURE CARDS -->
+
+            <div class="info-grid">
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        ◉
+                    </div>
+
+                    <div>
+
+                        <strong>Skills Analysis</strong>
+
+                        <p>
+                            Identify technical skills
+                            mentioned in your resume.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        ◇
+                    </div>
+
+                    <div>
+
+                        <strong>Experience Review</strong>
+
+                        <p>
+                            Detect experience and
+                            professional information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <strong>Smart Suggestions</strong>
+
+                        <p>
+                            Get recommendations to
+                            improve your resume.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOADING -->
+
+            <div
+                class="loading-card"
+                id="loadingCard"
+            >
+
+                <div class="loader"></div>
+
+                <div>
+
+                    <strong>
+                        Analyzing resume...
+                    </strong>
+
+                    <p>
+                        Extracting information from your PDF.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESULTS -->
+
+            <div
+                class="result-section"
+                id="resultSection"
+            >
+
+                <div class="result-header">
+
+                    <div>
+
+                        <h2>
+                            Resume Analysis
+                        </h2>
+
+                        <p id="fileName"></p>
+
+                    </div>
+
+                    <div class="score-box">
+
+                        <span>
+                            Resume Score
+                        </span>
+
+                        <strong id="score">
+                            0
+                        </strong>
+
+                        <small>
+                            / 100
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESULT CARDS -->
+
+                <div class="result-grid">
+
+                    <div class="result-card">
+
+                        <h3>
+                            Skills
+                        </h3>
+
+                        <div
+                            class="tags"
+                            id="skills"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="result-card">
+
+                        <h3>
+                            Experience
+                        </h3>
+
+                        <ul id="experience"></ul>
+
+                    </div>
+
+
+                    <div class="result-card">
+
+                        <h3>
+                            Education
+                        </h3>
+
+                        <ul id="education"></ul>
+
+                    </div>
+
+
+                    <div class="result-card">
+
+                        <h3>
+                            Projects
+                        </h3>
+
+                        <ul id="projects"></ul>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STRENGTH / WEAKNESS -->
+
+                <div class="analysis-columns">
+
+                    <div class="strength-card">
+
+                        <h3>
+                            ✓ Strengths
+                        </h3>
+
+                        <ul id="strengths"></ul>
+
+                    </div>
+
+
+                    <div class="weakness-card">
+
+                        <h3>
+                            ⚠ Areas to Improve
+                        </h3>
+
+                        <ul id="weaknesses"></ul>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECOMMENDATIONS -->
+
+                <div class="recommendation-card">
+
+                    <div class="recommendation-icon">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Recommendations
+                        </h3>
+
+                        <ul id="recommendations"></ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
